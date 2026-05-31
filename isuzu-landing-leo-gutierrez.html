@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leo Gutiérrez – Especialista Isuzu | Santa Catarina NL</title>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#CC1F1F;--red-dark:#A01818;--red-light:#FDF2F2;--black:#111;--mid:#555;--muted:#888;--light:#F7F6F4;--border:#E8E6E2;--white:#fff}
+body{font-family:'Work Sans','Helvetica Neue',Helvetica,Arial,sans-serif;background:#fff;color:#111;font-size:15px;line-height:1.6}
+
+/* NAV */
+nav{background:#fff;border-bottom:1px solid var(--border);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200}
+.nav-brand{font-size:13px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase}
+.nav-brand span{color:var(--red)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{color:#555;text-decoration:none;font-size:12px;font-weight:500;padding:8px 14px;letter-spacing:0.5px;transition:color .2s}
+.nav-links a:hover{color:#111}
+.nav-cta-btn{background:#111;color:#fff!important;border-radius:2px;padding:9px 20px!important;font-weight:600!important;margin-left:8px}
+.nav-cta-btn:hover{background:var(--red)!important}
+
+/* HERO */
+.hero{background:#f9f8f6;padding:100px 40px 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:20px}
+.hero-h1{font-size:54px;font-weight:800;line-height:1.0;color:#111;margin-bottom:20px;letter-spacing:-2px}
+.hero-h1 em{font-style:normal;color:var(--red)}
+.hero-p{font-size:15px;color:#555;font-weight:300;line-height:1.7;margin-bottom:32px;max-width:440px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;font-size:13px;font-weight:600;letter-spacing:0.5px;text-decoration:none;border:none;cursor:pointer;border-radius:2px;transition:all .2s;font-family:inherit}
+.btn-dark{background:#111;color:#fff}.btn-dark:hover{background:var(--red)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-dark)}
+.btn-wa{background:#25D366;color:#fff}.btn-wa:hover{background:#1da851}
+.btn-ghost{background:transparent;color:#555;border:1px solid var(--border);font-size:12px;padding:10px 20px}.btn-ghost:hover{border-color:#111;color:#111}
+.hero-right{display:flex;flex-direction:column;gap:14px}
+.hero-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-stat{background:#fff;border:1px solid var(--border);border-radius:4px;padding:20px 22px}
+.hero-stat-num{font-size:38px;font-weight:800;color:#111;letter-spacing:-1px;line-height:1}
+.hero-stat-num span{color:var(--red)}
+.hero-stat-label{font-size:11px;color:#888;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;margin-top:4px}
+.hero-promo{background:var(--red);color:#fff;border-radius:4px;padding:18px 22px;display:flex;align-items:center;gap:14px}
+.hero-promo-icon{font-size:26px;flex-shrink:0}
+.hero-promo-text strong{font-size:15px;font-weight:700;display:block;line-height:1.2}
+.hero-promo-text span{font-size:12px;opacity:.85}
+
+/* ASESOR */
+.asesor{background:#fff;padding:80px 40px;border-bottom:1px solid var(--border)}
+.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:12px}
+.section-h2{font-size:40px;font-weight:800;color:#111;letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px}
+.section-p{color:#666;font-size:14px;font-weight:300;line-height:1.7}
+.asesor-box{background:var(--light);border-radius:6px;padding:36px 40px;margin-top:36px}
+.asesor-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:28px}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#555}
+.field-select{width:100%;border:1px solid var(--border);border-radius:3px;padding:11px 14px;font-size:13px;font-family:inherit;color:#111;background:#fff;outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field-select:focus{border-color:#111}
+.asesor-result{display:none;margin-top:0}
+.asesor-result.show{display:block}
+.sug-card{background:#fff;border:2px solid #111;border-radius:4px;padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+.sug-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+.sug-modelo{font-size:44px;font-weight:800;color:#111;letter-spacing:-2px;line-height:1;margin-bottom:6px}
+.sug-pbv{font-size:13px;color:#888;margin-bottom:14px}
+.sug-razones{display:flex;flex-direction:column;gap:6px}
+.sug-razon{font-size:13px;color:#444;display:flex;align-items:flex-start;gap:8px}
+.sug-razon::before{content:'→';color:var(--red);font-weight:700;flex-shrink:0}
+.sug-actions{display:flex;flex-direction:column;gap:10px;min-width:180px}
+.alt-label{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;margin-top:16px}
+.alt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.alt-chip{padding:5px 12px;background:var(--light);border:1px solid var(--border);border-radius:2px;font-size:12px;font-weight:500;color:#555;cursor:pointer;transition:all .2s}
+.alt-chip:hover{background:#111;color:#fff;border-color:#111}
+
+/* CATÁLOGO */
+.lineas{padding:80px 40px;background:var(--light)}
+.lineas-tabs{display:flex;gap:0;margin-bottom:40px;border-bottom:2px solid var(--border)}
+.ltab{padding:12px 28px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:#888;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s}
+.ltab.active{color:#111;border-bottom-color:#111}
+.models-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1px;background:var(--border)}
+.model-card{background:#fff;cursor:pointer;transition:all .2s;overflow:hidden}
+.model-card:hover{background:#fafaf8}
+.mc-img{width:100%;height:180px;object-fit:contain;background:#f0efed;padding:16px;transition:transform .3s}
+.model-card:hover .mc-img{transform:scale(1.04)}
+.mc-body{padding:20px 22px}
+.mc-line{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.mc-name{font-size:30px;font-weight:800;color:#111;letter-spacing:-1px;line-height:1;margin-bottom:3px}
+.mc-pbv{font-size:11px;color:#888;margin-bottom:14px}
+.mc-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.mc-spec .sl{font-size:10px;color:#aaa;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.mc-spec .sv{font-size:13px;font-weight:600;color:#222;margin-top:2px}
+.mc-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px}
+.mc-tag{font-size:10px;font-weight:600;padding:3px 7px;border-radius:1px;background:var(--red-light);color:var(--red)}
+.mc-footer{display:flex;justify-content:space-between;align-items:center}
+.mc-fin{font-size:11px;color:#888;line-height:1.4}
+.mc-cta{font-size:12px;font-weight:700;color:#111;border:none;background:transparent;cursor:pointer;font-family:inherit;transition:color .2s}
+.mc-cta:hover{color:var(--red)}
+
+/* FINANCIAMIENTO */
+.fin-section{padding:80px 40px;background:#fff;border-top:1px solid var(--border)}
+.fin-promo{background:#111;color:#fff;border-radius:4px;padding:24px 32px;margin-bottom:36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.fin-promo-text strong{font-size:20px;font-weight:800;letter-spacing:-0.5px;display:block}
+.fin-promo-text span{font-size:13px;opacity:.7;margin-top:3px;display:block}
+.fin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--border)}
+.fin-card{background:#fff;padding:28px}
+.fin-card-name{font-size:18px;font-weight:800;color:#111;letter-spacing:-0.5px;margin-bottom:2px}
+.fin-card-type{font-size:11px;color:var(--red);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.fin-rows{display:flex;flex-direction:column;gap:8px}
+.fin-row{display:flex;justify-content:space-between;font-size:13px}
+.fin-row-l{color:#888}.fin-row-v{font-weight:600;color:#111}.fin-row-v.green{color:#16a34a}
+.tasa-mini{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.tasa-mini-title{font-size:10px;font-weight:700;color:#aaa;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.tasa-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.tasa-row:last-child{border:none}
+.tasa-row span:last-child{font-weight:700;color:#16a34a}
+
+/* D-MAX */
+.dmax{padding:80px 40px;background:var(--light)}
+.dmax-header{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:36px}
+.dmax-badge{display:inline-block;background:#111;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:1px;margin-bottom:14px}
+.dmax-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border)}
+.dmax-card{background:#fff;cursor:pointer;overflow:hidden;transition:background .2s}
+.dmax-card:hover{background:#fafaf8}
+.dmax-card.featured{background:#111}
+.dmax-img{width:100%;height:130px;object-fit:cover;background:#e8e6e2}
+.dmax-card.featured .dmax-img{filter:brightness(0.7)}
+.dmax-body{padding:16px 16px 14px}
+.dv{font-size:18px;font-weight:800;color:#111;letter-spacing:-0.5px}
+.dc{font-size:11px;color:#888;margin-bottom:10px;line-height:1.4}
+.dprice{font-size:22px;font-weight:800;color:var(--red);letter-spacing:-1px;line-height:1}
+.df{font-size:10px;color:#aaa;margin-bottom:10px}
+.dfeats{display:flex;flex-direction:column;gap:3px;padding-top:10px;border-top:1px solid var(--border)}
+.dfeat{font-size:11px;color:#666}
+.dfeat::before{content:'✓ ';color:var(--red);font-weight:700}
+.dmax-card.featured .dv,.dmax-card.featured .dc{color:#fff}
+.dmax-card.featured .dprice{color:#FF6B6B}
+.dmax-card.featured .df,.dmax-card.featured .dfeat{color:#aaa}
+.dmax-card.featured .dfeats{border-top-color:rgba(255,255,255,0.1)}
+.dmax-coming{text-align:center;margin-top:24px;padding:16px;border:1.5px dashed var(--border);border-radius:3px}
+.dmax-coming span{font-size:12px;color:#888}
+.dmax-coming strong{color:#111}
+
+/* COTIZADOR */
+.cotizador{padding:80px 40px;background:#fff;border-top:1px solid var(--border)}
+.cot-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+.cot-left p{font-size:14px;color:#666;line-height:1.7;margin-bottom:24px}
+.cot-detail{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:#555;margin-bottom:12px}
+.cot-detail-icon{width:32px;height:32px;border-radius:2px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:5px}.fg.full{grid-column:1/-1}
+.flabel{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#444}
+.freq{color:var(--red)}
+.finput,.fselect,.ftextarea{width:100%;border:1px solid var(--border);border-radius:2px;padding:10px 14px;font-size:13px;font-family:inherit;color:#111;background:#fff;outline:none;transition:border-color .2s}
+.fselect{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.finput:focus,.fselect:focus,.ftextarea:focus{border-color:#111}
+.ftextarea{resize:vertical;min-height:80px}
+.cot-result{margin-top:18px;padding:20px;background:var(--light);border-radius:3px;display:none}
+.cot-result.show{display:block}
+.res-ok{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.res-ok-dot{width:8px;height:8px;border-radius:50%;background:#16a34a}
+.res-ok-text{font-size:12px;font-weight:700;color:#16a34a;letter-spacing:1px;text-transform:uppercase}
+.res-body{font-size:13px;color:#444;line-height:1.7}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #ddd;border-top-color:#111;border-radius:50%;animation:spin .6s linear infinite;margin-right:6px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* CONTACTO */
+.contacto{padding:80px 40px;background:var(--light);border-top:1px solid var(--border)}
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.con-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:32px}
+.con-name{font-size:36px;font-weight:800;color:#111;letter-spacing:-1.5px;line-height:1.1}
+.con-title{font-size:12px;font-weight:600;color:var(--red);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:28px;margin-top:4px}
+.con-items{display:flex;flex-direction:column;gap:14px}
+.con-item{display:flex;align-items:center;gap:14px;font-size:13px;color:#333}
+.con-icon{width:38px;height:38px;border-radius:2px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.con-item-text small{display:block;font-size:11px;color:#aaa;margin-top:1px}
+.sched{background:var(--light);border-radius:3px;padding:14px 16px;margin-top:18px}
+.sched-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid var(--border)}
+.sched-row:last-child{border:none}
+.sched-d{color:#888}.sched-h{font-weight:600;color:#111}
+.map-box{background:#111;border-radius:4px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none;transition:background .2s}
+.map-box:hover{background:var(--red)}
+.map-box i{font-size:28px;color:#fff}
+.map-box span{color:#aaa;font-size:12px}
+.map-box strong{color:#fff;font-size:13px}
+.states-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.state-tag{font-size:11px;font-weight:600;letter-spacing:0.5px;padding:6px 14px;border:1px solid var(--border);border-radius:2px;color:#555}
+
+/* NOTICIAS */
+.news-section{padding:80px 40px;background:#fff;border-top:1px solid var(--border)}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:36px}
+.news-card{background:#fff;padding:28px}
+.news-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+.news-title{font-size:16px;font-weight:700;color:#111;line-height:1.4;margin-bottom:8px;letter-spacing:-0.3px}
+.news-date{font-size:11px;color:#aaa}
+
+/* FOOTER */
+footer{background:#111;padding:40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.foot-brand{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
+.foot-brand span{color:var(--red)}
+.foot-links{display:flex;gap:20px}
+.foot-links a{color:#666;font-size:12px;text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:#fff}
+.foot-social{display:flex;gap:10px}
+.foot-social a{width:34px;height:34px;border-radius:2px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:#888;font-size:13px;text-decoration:none;transition:all .2s}
+.foot-social a:hover{background:var(--red);color:#fff}
+.foot-copy{color:#444;font-size:11px;width:100%}
+.panel{display:none}.panel.active{display:block}
+
+@media(max-width:900px){
+  .hero,.asesor-grid,.cot-wrap,.con-grid,.dmax-header{grid-template-columns:1fr}
+  .dmax-grid{grid-template-columns:1fr 1fr}
+  .hero-h1{font-size:40px}
+  nav{padding:0 20px}
+  .nav-links a:not(.nav-cta-btn){display:none}
+  .lineas,.fin-section,.cotizador,.contacto,.news-section,.dmax,.asesor{padding:60px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand"><span>ISUZU</span> SANTA CATARINA</div>
+  <div class="nav-links">
+    <a href="#modelos">Modelos</a>
+    <a href="#asesor">Asesor</a>
+    <a href="#financiamiento">Financiamiento</a>
+    <a href="#dmax">D-MAX</a>
+    <a href="#cotizador">Cotizar</a>
+    <a href="#contacto">Contacto</a>
+    <a href="https://wa.me/528134814272" class="nav-cta-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Distribuidor Autorizado · Norte de México</div>
+    <h1 class="hero-h1">La flota que<br>mueve tu <em>negocio.</em></h1>
+    <p class="hero-p">Asesoría especializada en camiones y pick-ups Isuzu para empresas y flotillas en 6 estados del norte del país.</p>
+    <div class="hero-btns">
+      <button class="btn btn-dark" onclick="gotoId('cotizador')"><i class="fas fa-file-invoice"></i> Solicitar cotización</button>
+      <a href="https://wa.me/528134814272" class="btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="https://maps.google.com/?q=Av.+2+de+Octubre+121,+Los+Treviño,+Santa+Catarina,+NL" target="_blank" class="btn btn-ghost"><i class="fas fa-location-dot"></i> Cómo llegar</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-row">
+      <div class="hero-stat"><div class="hero-stat-num">13</div><div class="hero-stat-label">Modelos disponibles</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">0<span>%</span></div><div class="hero-stat-label">Tasa especial ELF</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">72</div><div class="hero-stat-label">Meses de plazo</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Estados cobertura</div></div>
+    </div>
+    <div class="hero-promo">
+      <div class="hero-promo-icon"><i class="fas fa-tag"></i></div>
+      <div class="hero-promo-text">
+        <strong>Promoción 0% — ELF 2026 y 2027</strong>
+        <span>ELF 100 al 350K · 12, 24 o 36 meses sin intereses</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ASESOR INTELIGENTE -->
+<section id="asesor" class="asesor">
+  <div class="section-eyebrow">Encuentra tu modelo ideal</div>
+  <div class="section-h2">Asesor inteligente<br>de modelos</div>
+  <div class="section-p">Dinos cómo usarás el vehículo y te recomendamos el modelo más rentable para tu negocio.</div>
+  <div class="asesor-box">
+    <div class="asesor-grid">
+      <div class="field-group">
+        <label class="field-label">Giro de negocio</label>
+        <select class="field-select" id="a-giro" onchange="actualizarAsesor()">
+          <option value="">Selecciona tu giro...</option>
+          <option value="alimentos">Distribución de alimentos y bebidas</option>
+          <option value="construccion">Construcción y materiales</option>
+          <option value="refrigerado">Transporte refrigerado</option>
+          <option value="comercio">Comercio y retail / última milla</option>
+          <option value="garrafonera">Garrafonera / agua purificada</option>
+          <option value="basura">Recolección de basura / reciclaje</option>
+          <option value="combustibles">Combustibles / pipas</option>
+          <option value="industrial">Industria / maquinaria pesada</option>
+          <option value="gobierno">Gobierno / servicios municipales</option>
+          <option value="transporte">Transporte de personal / pasajeros</option>
+          <option value="granel">Materiales a granel / volteo</option>
+          <option value="concreto">Concreto / revolvedora</option>
+          <option value="otro">Otro giro</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Tipo de carga</label>
+        <select class="field-select" id="a-carga" onchange="actualizarAsesor()">
+          <option value="">Selecciona tipo de carga...</option>
+          <option value="seca">Carga seca / general</option>
+          <option value="fria">Carga refrigerada / congelada</option>
+          <option value="granel">Granel / suelta</option>
+          <option value="liquidos">Líquidos / combustibles</option>
+          <option value="maquinaria">Maquinaria / equipos pesados</option>
+          <option value="personas">Personas / pasajeros</option>
+          <option value="voluminosa">Carga voluminosa / irregular</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Capacidad requerida</label>
+        <select class="field-select" id="a-cap" onchange="actualizarAsesor()">
+          <option value="">Selecciona capacidad...</option>
+          <option value="1-2">Hasta 2 toneladas</option>
+          <option value="2-4">2 a 4 toneladas</option>
+          <option value="4-7">4 a 7 toneladas</option>
+          <option value="7-10">7 a 10 toneladas</option>
+          <option value="10-16">10 a 16 toneladas</option>
+          <option value="16+">Más de 16 toneladas</option>
+        </select>
+      </div>
+    </div>
+    <div id="asesor-result" class="asesor-result"></div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="modelos" class="lineas">
+  <div style="margin-bottom:36px">
+    <div class="section-eyebrow">Catálogo completo</div>
+    <div class="section-h2">Líneas ELF y FORWARD</div>
+    <div class="section-p">Camiones ligeros y pesados Euro VI · Desde 3.9 hasta 26 toneladas PBV</div>
+  </div>
+  <div class="lineas-tabs">
+    <button class="ltab active" onclick="showTab('elf',this)">ELF</button>
+    <button class="ltab" onclick="showTab('forward',this)">FORWARD</button>
+  </div>
+
+  <!-- ELF -->
+  <div id="tab-elf" class="panel active">
+    <div class="models-grid">
+
+      <div class="model-card" onclick="openCot('ELF 100')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF100_1.png" alt="Isuzu ELF 100" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_100.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">100</div>
+          <div class="mc-pbv">PBV 3.9 ton · Chasis E · Rodado sencillo</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4JZ1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">148 hp</div></div>
+            <div class="mc-spec"><div class="sl">Cilindrada</div><div class="sv">2,999 cc</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">3,400 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,475 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">68 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Estacas</span><span class="mc-tag">Caja seca</span><span class="mc-tag">Plataforma</span><span class="mc-tag">Garrafonera</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>0% hasta 36 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 200')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF200_1.png" alt="Isuzu ELF 200" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_200.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">200</div>
+          <div class="mc-pbv">PBV 4.1 ton · Chasis E · Rodado sencillo</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4JZ1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">148 hp</div></div>
+            <div class="mc-spec"><div class="sl">Cilindrada</div><div class="sv">2,999 cc</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">3,130 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,475 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">68 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Estacas</span><span class="mc-tag">Caja seca</span><span class="mc-tag">Caja refrigerada</span><span class="mc-tag">Plataforma</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>0% hasta 24 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 300')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF300_1.png" alt="Isuzu ELF 300" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_300.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">300</div>
+          <div class="mc-pbv">PBV 5.0 ton · Chasis E/H · Rodado doble</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4JZ1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">148 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">277 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">4,850 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,475–3,345 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">68–98 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Estacas</span><span class="mc-tag">Caja seca</span><span class="mc-tag">Compactadora</span><span class="mc-tag">Pipa</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>0% hasta 24 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 350')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF350_1.png" alt="Isuzu ELF 350" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_350.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">350</div>
+          <div class="mc-pbv">PBV 5.8 ton · Chasis F/H/K · Rodado doble</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4JZ1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">148 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">277 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">5,650 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,765–3,815 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">140 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Estacas</span><span class="mc-tag">Volteo</span><span class="mc-tag">Grúa</span><span class="mc-tag">Revolvedora</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>0% hasta 24 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 400')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/BANNER_ELF_400.jpg" alt="Isuzu ELF 400" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_300.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">400</div>
+          <div class="mc-pbv">PBV 6.5 ton · Chasis F/H/K · Rodado doble</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4HK1-TCC</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">182 hp</div></div>
+            <div class="mc-spec"><div class="sl">Cilindrada</div><div class="sv">5,194 cc</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">5,650 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,765–3,815 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">100–140 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Caja seca</span><span class="mc-tag">Caja refrigerada</span><span class="mc-tag">Canastilla</span><span class="mc-tag">Garrafonera</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 500')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF500_1.png" alt="Isuzu ELF 500" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_500.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">500</div>
+          <div class="mc-pbv">PBV 7.25 ton · Chasis F/H/K/M · Rodado doble</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4HK1-TCC</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">182 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">372 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">6,750 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">2,765–4,475 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">100–140 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Volteo</span><span class="mc-tag">Compactadora</span><span class="mc-tag">Pipa</span><span class="mc-tag">Caja refrigerada</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 600')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELF600_1.png" alt="Isuzu ELF 600" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_500.png'">
+        <div class="mc-body">
+          <div class="mc-line">ELF</div><div class="mc-name">600</div>
+          <div class="mc-pbv">PBV 8.8 ton · Chasis H/K/M · Rodado doble</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4HK1-TCC</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">182 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">372 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">6,700 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">3,365–4,475 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">140 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Grúa</span><span class="mc-tag">Volteo</span><span class="mc-tag">Revolvedora</span><span class="mc-tag">Pipa</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('ELF 600 BUS')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/ELFBUS_1.png" alt="Isuzu ELF 600 BUS" onerror="this.src='https://www.isuzumex.com.mx/images/menu/ELF_BUS.png'">
+        <div class="mc-body">
+          <div class="mc-line" style="color:#1d4ed8">ELF ESPECIAL</div><div class="mc-name">600 BUS</div>
+          <div class="mc-pbv">PBV 8.0 ton · Chasis midibús · ABS 4 ruedas</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4HK1-TCN</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">172 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">376 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo total</div><div class="sv">6,130 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">3,815 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">140 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag" style="background:#dbeafe;color:#1d4ed8">Midibús</span><span class="mc-tag" style="background:#dbeafe;color:#1d4ed8">Transporte personal</span></div>
+          <div class="mc-footer"><div class="mc-fin">Financiamiento<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FORWARD -->
+  <div id="tab-forward" class="panel">
+    <div class="models-grid">
+
+      <div class="model-card" onclick="openCot('FORWARD 800')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/FW800_1.png" alt="Isuzu Forward 800" onerror="this.src='https://www.isuzumex.com.mx/images/menu/FDW_800.png'">
+        <div class="mc-body">
+          <div class="mc-line">FORWARD</div><div class="mc-name">800</div>
+          <div class="mc-pbv">PBV 10.4 ton · Chasis K/M · Cabina inclinable</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">4HK1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">207 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">521 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">6,200 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">4,060–4,660 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">200 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Caja seca</span><span class="mc-tag">Caja refrigerada</span><span class="mc-tag">Volteo</span><span class="mc-tag">Grúa</span></div>
+          <div class="mc-footer"><div class="mc-fin">A/C · Bolsa de aire<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('FORWARD 1100')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/FW1100_1.png" alt="Isuzu Forward 1100" onerror="this.src='https://www.isuzumex.com.mx/images/menu/FDW_1100.png'">
+        <div class="mc-body">
+          <div class="mc-line">FORWARD</div><div class="mc-name">1100</div>
+          <div class="mc-pbv">PBV 15.9 ton · Chasis L/Q · 6 cilindros</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">6HK1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">271 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">724 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">8,500 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">4,650–5,550 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">400 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Volteo</span><span class="mc-tag">Caja refrigerada</span><span class="mc-tag">Pipa</span><span class="mc-tag">Compactadora</span></div>
+          <div class="mc-footer"><div class="mc-fin">Frenos de aire<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('FORWARD 1800')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/FW1800_1.png" alt="Isuzu Forward 1800" onerror="this.src='https://www.isuzumex.com.mx/images/menu/FWD_1800.png'">
+        <div class="mc-body">
+          <div class="mc-line">FORWARD</div><div class="mc-name">1800</div>
+          <div class="mc-pbv">PBV 23 ton · Tracción 6×2 · Con dormitorio</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">6HK1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">271 hp</div></div>
+            <div class="mc-spec"><div class="sl">Torque</div><div class="sv">724 lb-pie</div></div>
+            <div class="mc-spec"><div class="sl">Largo máx.</div><div class="sv">8,800 mm</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">5,700 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">400 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Volteo</span><span class="mc-tag">Pipa</span><span class="mc-tag">Plataforma</span><span class="mc-tag">Grúa industrial</span></div>
+          <div class="mc-footer"><div class="mc-fin">EATON 9 vel.<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+      <div class="model-card" onclick="openCot('FORWARD 2000')">
+        <img class="mc-img" src="https://www.isuzumex.com.mx/images/lines/slider/FW2000_1.png" alt="Isuzu Forward 2000" onerror="this.src='https://www.isuzumex.com.mx/images/menu/FWD_2000.png'">
+        <div class="mc-body">
+          <div class="mc-line" style="color:#b45309">FORWARD PESADO</div><div class="mc-name">2000</div>
+          <div class="mc-pbv">PBV 26 ton · Tracción 6×4 · Máxima capacidad</div>
+          <div class="mc-specs">
+            <div class="mc-spec"><div class="sl">Motor</div><div class="sv">6HK1-TCS</div></div>
+            <div class="mc-spec"><div class="sl">Potencia</div><div class="sv">271 hp</div></div>
+            <div class="mc-spec"><div class="sl">Cilindrada</div><div class="sv">7,790 cc</div></div>
+            <div class="mc-spec"><div class="sl">Eje trasero</div><div class="sv">21,000 kg</div></div>
+            <div class="mc-spec"><div class="sl">Dist. ejes</div><div class="sv">5,700 mm</div></div>
+            <div class="mc-spec"><div class="sl">Tanque</div><div class="sv">400 L</div></div>
+          </div>
+          <div class="mc-tags"><span class="mc-tag">Volcadora pesada</span><span class="mc-tag">Grúa industrial</span><span class="mc-tag">Revolvedora pesada</span></div>
+          <div class="mc-footer"><div class="mc-fin">6×4 · Eje tándem<br><b>Hasta 72 meses</b></div><button class="mc-cta">Cotizar →</button></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIAMIENTO -->
+<section id="financiamiento" class="fin-section">
+  <div style="margin-bottom:36px">
+    <div class="section-eyebrow">Opciones de pago</div>
+    <div class="section-h2">Financiamiento<br>y arrendamiento</div>
+    <div class="section-p">Hasta 72 meses · Enganche desde 20% · Financiamiento y arrendamiento puro / financiero</div>
+  </div>
+  <div class="fin-promo">
+    <div class="fin-promo-text">
+      <strong>Promoción 0% — ELF modelos 2026 y 2027</strong>
+      <span>ELF 100 al ELF 350K · 12, 24 o 36 meses sin intereses · Para todos los demás modelos: hasta 72 meses con tasa preferencial Banorte</span>
+    </div>
+    <button class="btn btn-red" onclick="openCot('')"><i class="fas fa-calculator"></i> Simular pago</button>
+  </div>
+  <div class="fin-grid">
+    <div class="fin-card">
+      <div class="fin-card-name">Banorte</div>
+      <div class="fin-card-type">Alianzas Comerciales</div>
+      <div class="fin-rows">
+        <div class="fin-row"><span class="fin-row-l">Plazo</span><span class="fin-row-v">12 a 72 meses</span></div>
+        <div class="fin-row"><span class="fin-row-l">Enganche mínimo</span><span class="fin-row-v">20%</span></div>
+        <div class="fin-row"><span class="fin-row-l">Tasa con eng. ≥40%</span><span class="fin-row-v green">13.99%</span></div>
+        <div class="fin-row"><span class="fin-row-l">Tasa con eng. ≥50%</span><span class="fin-row-v green">12.99%</span></div>
+      </div>
+      <div class="tasa-mini">
+        <div class="tasa-mini-title">Tasas por enganche</div>
+        <div class="tasa-row"><span>Eng ≥20%</span><span>17.99%</span></div>
+        <div class="tasa-row"><span>Eng ≥30%</span><span>15.99%</span></div>
+        <div class="tasa-row"><span>Eng ≥40%</span><span>13.99%</span></div>
+        <div class="tasa-row"><span>Eng ≥50%</span><span>12.99%</span></div>
+      </div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-name">TIP Arrendadora</div>
+      <div class="fin-card-type">Arrendamiento puro y financiero</div>
+      <div class="fin-rows">
+        <div class="fin-row"><span class="fin-row-l">Tipo</span><span class="fin-row-v">Puro / Financiero</span></div>
+        <div class="fin-row"><span class="fin-row-l">Enganche</span><span class="fin-row-v">Desde 10%</span></div>
+        <div class="fin-row"><span class="fin-row-l">Plazo máximo</span><span class="fin-row-v">72 meses</span></div>
+        <div class="fin-row"><span class="fin-row-l">Deducibilidad</span><span class="fin-row-v green">100% deducible</span></div>
+        <div class="fin-row"><span class="fin-row-l">Perfil ideal</span><span class="fin-row-v">Personas morales</span></div>
+      </div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-name">ABC Leasing</div>
+      <div class="fin-card-type">Arrendamiento especializado</div>
+      <div class="fin-rows">
+        <div class="fin-row"><span class="fin-row-l">Tipo</span><span class="fin-row-v">Puro / Financiero</span></div>
+        <div class="fin-row"><span class="fin-row-l">Enganche</span><span class="fin-row-v">Desde 10%</span></div>
+        <div class="fin-row"><span class="fin-row-l">Plazo máximo</span><span class="fin-row-v">72 meses</span></div>
+        <div class="fin-row"><span class="fin-row-l">Perfil ideal</span><span class="fin-row-v">Flotillas empresariales</span></div>
+      </div>
+    </div>
+    <div class="fin-card">
+      <div class="fin-card-name">BX+</div>
+      <div class="fin-card-type">Financiamiento bancario</div>
+      <div class="fin-rows">
+        <div class="fin-row"><span class="fin-row-l">Tipo</span><span class="fin-row-v">Crédito directo</span></div>
+        <div class="fin-row"><span class="fin-row-l">Enganche mínimo</span><span class="fin-row-v">20%</span></div>
+        <div class="fin-row"><span class="fin-row-l">Plazo máximo</span><span class="fin-row-v">72 meses</span></div>
+        <div class="fin-row"><span class="fin-row-l">Perfiles</span><span class="fin-row-v">Física y Moral</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D-MAX -->
+<section id="dmax" class="dmax">
+  <div class="dmax-header">
+    <div>
+      <span class="dmax-badge">Lanzamiento · Agosto 2026</span>
+      <div class="section-h2">Isuzu D-MAX 2026</div>
+      <div class="section-p">Pick-up premium · Diesel 3.0L Euro 4 · 188 hp · 450 Nm · 5 versiones</div>
+    </div>
+    <button class="btn btn-dark" onclick="openCot('D-MAX')"><i class="fas fa-bell"></i> Ser de los primeros</button>
+  </div>
+  <div class="dmax-grid">
+    <div class="dmax-card">
+      <img class="dmax-img" src="https://www.isuzumex.com.mx/images/dmax/SE_white.png" alt="D-MAX SE" onerror="this.style.display='none'">
+      <div class="dmax-body"><div class="dv">SE</div><div class="dc">REG 4×2 · Cab. sencilla · 6MT</div><div class="dprice">$540,000</div><div class="df">sin batea · IVA y ISAN incl.</div><div class="dfeats"><div class="dfeat">VSC / HAC / ABS · 2 airbags</div><div class="dfeat">A/C manual</div><div class="dfeat">Blanco, Plata, Negro</div></div></div>
+    </div>
+    <div class="dmax-card">
+      <img class="dmax-img" src="https://www.isuzumex.com.mx/images/dmax/HL_white.png" alt="D-MAX HL MT" onerror="this.style.display='none'">
+      <div class="dmax-body"><div class="dv">HL MT</div><div class="dc">CREW 4×4 · Cab. doble · 6MT</div><div class="dprice">$696,000</div><div class="df">con batea · IVA y ISAN incl.</div><div class="dfeats"><div class="dfeat">Bloqueo diferencial</div><div class="dfeat">6 airbags · Keyless · Cámara</div><div class="dfeat">Audio 8" · 4 bocinas</div></div></div>
+    </div>
+    <div class="dmax-card featured">
+      <img class="dmax-img" src="https://www.isuzumex.com.mx/images/dmax/HL_AT_blue.png" alt="D-MAX HL AT" onerror="this.style.display='none'">
+      <div class="dmax-body"><div style="font-size:9px;font-weight:700;letter-spacing:2px;color:#FF6B6B;margin-bottom:4px;text-transform:uppercase">Más popular</div><div class="dv">HL AT</div><div class="dc">CREW 4×4 · Cab. doble · 6AT</div><div class="dprice">$724,000</div><div class="df">con batea · IVA y ISAN incl.</div><div class="dfeats"><div class="dfeat">Automático · Cruise control</div><div class="dfeat">6 airbags · 4.2" display</div><div class="dfeat">3 colores exclusivos</div></div></div>
+    </div>
+    <div class="dmax-card">
+      <img class="dmax-img" src="https://www.isuzumex.com.mx/images/dmax/DX_white.png" alt="D-MAX DX" onerror="this.style.display='none'">
+      <div class="dmax-body"><div class="dv">DX</div><div class="dc">CREW 4×4 · Cab. doble · ADAS</div><div class="dprice">$792,000</div><div class="df">con batea · IVA y ISAN incl.</div><div class="dfeats"><div class="dfeat">ACC · AEB · FCW · BSM</div><div class="dfeat">7" display · A/C auto</div><div class="dfeat">6 airbags · Rin aluminio</div></div></div>
+    </div>
+    <div class="dmax-card">
+      <img class="dmax-img" src="https://www.isuzumex.com.mx/images/dmax/LS_white.png" alt="D-MAX LS" onerror="this.style.display='none'">
+      <div class="dmax-body"><div class="dv">LS</div><div class="dc">CREW 4×4 · Cab. doble · Premium</div><div class="dprice">$894,000</div><div class="df">con batea · IVA y ISAN incl.</div><div class="dfeats"><div class="dfeat">7 airbags · Piel · Arranque remoto</div><div class="dfeat">9" infotainment · 8 bocinas</div><div class="dfeat">Soporte lumbar</div></div></div>
+    </div>
+  </div>
+  <div class="dmax-coming"><span><strong>Unidades limitadas para el lanzamiento inicial</strong> · Reserva el tuyo antes de agosto 2026 · Contáctame hoy para asegurar tu lugar</span></div>
+</section>
+
+<!-- COTIZADOR -->
+<section id="cotizador" class="cotizador">
+  <div class="cot-wrap">
+    <div class="cot-left">
+      <div class="section-eyebrow">Respuesta en menos de 2 horas</div>
+      <div class="section-h2" style="margin-bottom:16px">Solicita tu<br>cotización</div>
+      <p>Llena el formulario y recibes tu propuesta personalizada directo en tu WhatsApp. Sin compromiso.</p>
+      <div>
+        <div class="cot-detail"><div class="cot-detail-icon"><i class="fas fa-bolt" style="color:var(--red)"></i></div><div>Cotización en PDF enviada a tu WhatsApp en menos de 2 horas hábiles</div></div>
+        <div class="cot-detail"><div class="cot-detail-icon"><i class="fas fa-calculator" style="color:var(--red)"></i></div><div>Incluye tabla de pagos con las opciones de financiamiento más convenientes</div></div>
+        <div class="cot-detail"><div class="cot-detail-icon"><i class="fab fa-whatsapp" style="color:#25D366"></i></div><div>¿Prefieres escribir directo? <a href="https://wa.me/528134814272" style="color:var(--red);font-weight:600">813 481 4272</a></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="form-grid2">
+        <div class="fg"><label class="flabel">Nombre <span class="freq">*</span></label><input type="text" class="finput" id="f-nombre" placeholder="Tu nombre completo"></div>
+        <div class="fg"><label class="flabel">WhatsApp <span class="freq">*</span></label><input type="tel" class="finput" id="f-tel" placeholder="81 1234 5678"></div>
+        <div class="fg"><label class="flabel">Razón social</label><input type="text" class="finput" id="f-razon" placeholder="Empresa S.A. de C.V."></div>
+        <div class="fg"><label class="flabel">Tipo de persona <span class="freq">*</span></label>
+          <select class="fselect" id="f-persona"><option value="">Seleccionar...</option><option>Persona física</option><option>Persona física con actividad empresarial</option><option>Persona moral</option><option>Asalariado</option><option>Pensionado</option></select></div>
+        <div class="fg"><label class="flabel">Modelo <span class="freq">*</span></label>
+          <select class="fselect" id="f-modelo"><option value="">Seleccionar...</option><optgroup label="ELF"><option>ELF 100</option><option>ELF 200</option><option>ELF 300</option><option>ELF 350</option><option>ELF 400</option><option>ELF 500</option><option>ELF 600</option><option>ELF 600 BUS</option></optgroup><optgroup label="FORWARD"><option>FORWARD 800</option><option>FORWARD 1100</option><option>FORWARD 1800</option><option>FORWARD 2000</option></optgroup><optgroup label="D-MAX (Ago 2026)"><option>D-MAX SE</option><option>D-MAX HL MT</option><option>D-MAX HL AT</option><option>D-MAX DX</option><option>D-MAX LS</option></optgroup><option>No sé, necesito asesoría</option></select></div>
+        <div class="fg"><label class="flabel">Unidades</label><input type="number" class="finput" id="f-unidades" placeholder="1" min="1"></div>
+        <div class="fg"><label class="flabel">Giro / uso</label><input type="text" class="finput" id="f-giro" placeholder="Distribución, construcción..."></div>
+        <div class="fg"><label class="flabel">Financiamiento</label>
+          <select class="fselect" id="f-fin"><option value="">Seleccionar...</option><option>Contado</option><option>Financiamiento bancario</option><option>Arrendamiento puro</option><option>Arrendamiento financiero</option><option>No lo he decidido</option></select></div>
+        <div class="fg full"><label class="flabel">Comentarios</label><textarea class="ftextarea" id="f-notas" placeholder="Tipo de carrocería, presupuesto, uso específico..."></textarea></div>
+      </div>
+      <button class="btn btn-dark" style="width:100%;margin-top:16px;justify-content:center;padding:14px" onclick="enviarCot()"><i class="fas fa-paper-plane"></i> Enviar solicitud</button>
+      <div id="cot-result" class="cot-result">
+        <div id="cot-loading"><span class="spin"></span><span style="font-size:13px;color:#888">Generando tu cotización personalizada...</span></div>
+        <div id="cot-content" style="display:none"><div class="res-ok"><div class="res-ok-dot"></div><div class="res-ok-text">Solicitud recibida</div></div><div class="res-body" id="res-body-text"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <div style="margin-bottom:36px"><div class="section-eyebrow">Encuéntrame</div><div class="section-h2">Contacto directo</div><div class="section-p">Atención personalizada en Zona Metro y 6 estados del norte</div></div>
+  <div class="con-grid">
+    <div>
+      <div class="con-card">
+        <div class="con-name">Leo Gutiérrez</div>
+        <div class="con-title">Especialista en flotillas y rentabilidad de transporte</div>
+        <div class="con-items">
+          <div class="con-item"><div class="con-icon" style="background:#dcfce7;color:#16a34a"><i class="fab fa-whatsapp"></i></div><div class="con-item-text"><a href="https://wa.me/528134814272" style="color:inherit;text-decoration:none;font-weight:600">813 481 4272</a><small>WhatsApp · mensaje directo</small></div></div>
+          <div class="con-item"><div class="con-icon" style="background:var(--red-light);color:var(--red)"><i class="fas fa-phone"></i></div><div class="con-item-text"><span style="font-weight:600">812 198 9556</span><small>Llamadas directas</small></div></div>
+          <div class="con-item"><div class="con-icon"><i class="fas fa-building"></i></div><div class="con-item-text"><span style="font-weight:600">818 880 0300</span><small>Distribuidora Santa Catarina</small></div></div>
+          <div class="con-item"><div class="con-icon" style="background:#dbeafe;color:#1d4ed8"><i class="fab fa-linkedin"></i></div><div class="con-item-text"><span style="font-weight:600">LinkedIn · Facebook</span><small>Novedades y contenido Isuzu</small></div></div>
+          <div class="con-item"><div class="con-icon"><i class="fas fa-location-dot"></i></div><div class="con-item-text"><span style="font-weight:600">Av. 2 de Octubre 121, Los Treviño</span><small>Santa Catarina, N.L. C.P. 66150</small></div></div>
+        </div>
+        <div class="sched">
+          <div class="sched-row"><span class="sched-d">Lunes a Viernes</span><span class="sched-h">8:30 — 18:30 h</span></div>
+          <div class="sched-row"><span class="sched-d">Sábado</span><span class="sched-h">8:30 — 13:30 h</span></div>
+          <div class="sched-row"><span class="sched-d">Domingo</span><span class="sched-h">Cerrado</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <a class="map-box" href="https://maps.google.com/?q=Av.+2+de+Octubre+121,+Los+Treviño,+Santa+Catarina,+NL" target="_blank">
+        <i class="fas fa-map-location-dot"></i>
+        <strong>Av. 2 de Octubre 121, Los Treviño</strong>
+        <span>Santa Catarina, Nuevo León · Abrir en Google Maps →</span>
+      </a>
+      <div style="background:#fff;border:1px solid var(--border);border-radius:4px;padding:22px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:14px">Zona de cobertura</div>
+        <div class="states-wrap"><span class="state-tag">Nuevo León</span><span class="state-tag">Coahuila</span><span class="state-tag">Tamaulipas</span><span class="state-tag">Chihuahua</span><span class="state-tag">San Luis Potosí</span><span class="state-tag">Zacatecas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="news-section">
+  <div><div class="section-eyebrow">Actualidad</div><div class="section-h2">Noticias Isuzu</div></div>
+  <div class="news-grid">
+    <div class="news-card"><div class="news-tag">Lanzamiento</div><div class="news-title">D-MAX llega a México en agosto 2026 — pick-up premium diesel para trabajo y aventura</div><div class="news-date">Mayo 2026</div></div>
+    <div class="news-card"><div class="news-tag">Tecnología</div><div class="news-title">Euro VI: cómo la tecnología DPD-SCR-EGR de Isuzu reduce emisiones sin sacrificar potencia</div><div class="news-date">Abril 2026</div></div>
+    <div class="news-card"><div class="news-tag">Financiamiento</div><div class="news-title">Tasa 0% en ELF 2026 y 2027: aprovecha la promoción vigente antes de que se agoten plazos</div><div class="news-date">Mayo 2026</div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand"><span>ISUZU</span> SANTA CATARINA</div>
+  <div class="foot-links"><a href="#modelos">Modelos</a><a href="#financiamiento">Financiamiento</a><a href="#cotizador">Cotizar</a><a href="#contacto">Contacto</a></div>
+  <div class="foot-social">
+    <a href="https://wa.me/528134814272"><i class="fab fa-whatsapp"></i></a>
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+    <a href="#"><i class="fab fa-facebook"></i></a>
+  </div>
+  <div class="foot-copy">© 2026 · Distribuidor Autorizado Isuzu · Santa Catarina, N.L. · Leo Gutiérrez · Especialista en flotillas y rentabilidad de transporte</div>
+</footer>
+
+<script>
+function gotoId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+function showTab(tab,btn){
+  document.querySelectorAll('.ltab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-elf').classList.toggle('active',tab==='elf');
+  document.getElementById('tab-forward').classList.toggle('active',tab==='forward');
+}
+
+function openCot(modelo){
+  const sel=document.getElementById('f-modelo');
+  for(let i=0;i<sel.options.length;i++){if(sel.options[i].value===modelo||sel.options[i].text===modelo){sel.selectedIndex=i;break;}}
+  document.getElementById('cotizador').scrollIntoView({behavior:'smooth'});
+}
+
+const db={
+  alimentos:{seca:{'1-2':{m:'ELF 100',r:['Reparto urbano de alta frecuencia','Motor 4JZ1 económico en combustible','Ágil en zonas de acceso restringido'],alt:['ELF 200']},'2-4':{m:'ELF 200',r:['PBV 4.1 ton ideal para distribución de abarrotes','Dist. 2,475 mm para caja seca eficiente','Excelente relación capacidad/consumo'],alt:['ELF 300','ELF 100']},'4-7':{m:'ELF 400',r:['182 hp para rutas intermunicipales con carga completa','Múltiples configs de chasis F/H/K','Hasta 5,650 mm de largo de aplicación'],alt:['ELF 350','ELF 500']},'7-10':{m:'ELF 600',r:['PBV 8.8 ton para distribución mayorista','Motor 4HK1 robusto para cargas pesadas','Hasta 6,700 mm de largo de aplicación'],alt:['ELF 500','FORWARD 800']},'10-16':{m:'FORWARD 800',r:['10.4 ton PBV con motor 207 hp','Cabina inclinable para largo alcance','200 L de tanque para mayor autonomía'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['15.9 ton PBV con 6 cilindros 271 hp','Hasta 8,500 mm de largo','Frenos de aire para máxima seguridad'],alt:['FORWARD 1800']}},fria:{'2-4':{m:'ELF 200',r:['Caja refrigerada compacta para reparto urbano','Motor eficiente para rutas cortas'],alt:['ELF 300']},'4-7':{m:'ELF 500',r:['Hasta 6,750 mm — caja refrigerada grande','182 hp para mantener velocidad con refrigeración activa'],alt:['ELF 400','ELF 600']},'7-10':{m:'ELF 600',r:['Máxima capacidad refrigerada en línea ELF','Motor potente para compensar equipo de frío'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['207 hp para rutas largas refrigeradas','200 L tanque para distribución regional'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Cadena de frío regional de alto volumen','271 hp y 400 L de tanque'],alt:['FORWARD 1800']}}},
+  construccion:{granel:{'2-4':{m:'ELF 350',r:['Volteo compacto para obra urbana','5.8 ton PBV · Chasis F/H/K','148 hp para rampas y terreno difícil'],alt:['ELF 400']},'4-7':{m:'ELF 500',r:['Volteo mediano para materiales de construcción','182 hp para terreno difícil','Hasta 6,750 mm de plataforma'],alt:['ELF 400','ELF 600']},'7-10':{m:'ELF 600',r:['Volteo robusto para grava, arena y demolición','Motor 4HK1 de gran confiabilidad'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Volteo de obra intermediaria','207 hp · Doble rodado trasero'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Volteo pesado para minería y construcción mayor','271 hp 6 cilindros · 400 L tanque'],alt:['FORWARD 1800','FORWARD 2000']}},maquinaria:{'10-16':{m:'FORWARD 1100',r:['Plataforma para traslado de equipo industrial','271 hp para cargas no centradas'],alt:['FORWARD 800']},'16+':{m:'FORWARD 2000',r:['26 ton PBV y tracción 6×4','Motor 7,790 cc para máxima fuerza de tiro','Eje tándem trasero completamente flotante'],alt:['FORWARD 1800']}}},
+  concreto:{granel:{'4-7':{m:'ELF 350',r:['Revolvedora 3-4 m³ sobre chasis ELF 350','Chasis K con dist. ejes 3,815 mm ideal','148 hp suficiente para mezcla en movimiento'],alt:['ELF 400']},'7-10':{m:'ELF 600',r:['Revolvedora 5-6 m³ sobre ELF 600','182 hp para revoluciones constantes','PBV 8.8 ton soporta tambor lleno'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Revolvedora grande sobre Forward 800','207 hp para mezcla en rutas largas'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Revolvedora de gran capacidad','271 hp 6 cil. para cargas máximas'],alt:[]}}},
+  combustibles:{liquidos:{'4-7':{m:'ELF 600',r:['Chasis robusto para pipa de combustibles','Motor 4HK1 fiable en operación continua'],alt:['ELF 500']},'7-10':{m:'FORWARD 800',r:['Pipa de combustibles mediana','207 hp para rutas largas con carga'],alt:['FORWARD 1100']},'10-16':{m:'FORWARD 1100',r:['Pipa de distribución regional','271 hp para transporte a granel'],alt:['FORWARD 1800']},'16+':{m:'FORWARD 1800',r:['Pipa de gran capacidad 6×2','Eje tándem para distribución de peso del líquido'],alt:['FORWARD 2000']}}},
+  garrafonera:{seca:{'2-4':{m:'ELF 200',r:['Plataforma compacta ideal para garrafones','Dist. 2,475 mm — maniobrabilidad en colonias','Motor económico para rutas urbanas de alta frecuencia'],alt:['ELF 300']},'4-7':{m:'ELF 400',r:['Mayor volumen de garrafones por ruta','182 hp para reparto intercolonial','Hasta 5,650 mm — espacio para rack de garrafones'],alt:['ELF 350','ELF 500']}}},
+  basura:{voluminosa:{'4-7':{m:'ELF 500',r:['Compactadora de residuos sobre ELF 500','182 hp para ciclos de compactación repetidos'],alt:['ELF 400','ELF 600']},'7-10':{m:'ELF 600',r:['Compactadora robusta para servicio intensivo','PBV 8.8 ton soporta carga compactada pesada'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Compactadora municipal mediana','207 hp para ciclos de servicio intensivo'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Compactadora de gran capacidad','271 hp 6 cilindros para servicio pesado'],alt:[]}}},
+  transporte:{personas:{'1-2':{m:'ELF 600 BUS',r:['Único chasis ELF dedicado a pasajeros','ABS en 4 ruedas y EBD — máxima seguridad'],alt:[]},'2-4':{m:'ELF 600 BUS',r:['Motor 4HK1-TCN 172 hp para servicio urbano','Dist. 3,815 mm — espacio óptimo para pasajeros'],alt:[]},'4-7':{m:'ELF 600 BUS',r:['6,130 mm de largo — capacidad máxima para midibús','Suspensión trasera con barra estabilizadora'],alt:[]}}},
+  industrial:{maquinaria:{'10-16':{m:'FORWARD 1100',r:['Plataforma para maquinaria industrial','271 hp para cargas pesadas'],alt:['FORWARD 800']},'16+':{m:'FORWARD 2000',r:['26 ton PBV y tracción 6×4','Motor 7,790 cc 6 cil. para máxima fuerza'],alt:['FORWARD 1800']}}},
+  gobierno:{voluminosa:{'4-7':{m:'ELF 500',r:['Multipropósito para servicios municipales','Compactadora, canastilla o plataforma según necesidad'],alt:['ELF 400','ELF 600']},'7-10':{m:'ELF 600',r:['Canastilla o volteo para servicios urbanos','Motor potente para operación continua'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Servicio pesado municipal','207 hp para operación de largo aliento'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Servicio pesado gubernamental','271 hp 6 cilindros para uso intensivo'],alt:[]}}},
+  comercio:{seca:{'1-2':{m:'ELF 100',r:['Reparto última milla en zonas urbanas','Motor ágil y económico'],alt:['ELF 200']},'2-4':{m:'ELF 200',r:['Distribución de comercio minorista','PBV 4.1 ton con caja seca óptima'],alt:['ELF 300']},'4-7':{m:'ELF 400',r:['Distribución regional de mercancía seca','182 hp para rutas de largo alcance'],alt:['ELF 350','ELF 500']},'7-10':{m:'ELF 600',r:['Distribución mayorista urbana y regional'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Carga completa para distribución estatal'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Distribución de alto volumen interestatal'],alt:['FORWARD 1800']}}},
+  refrigerado:{fria:{'1-2':{m:'ELF 100',r:['Caja refrigerada compacta para última milla'],alt:['ELF 200']},'2-4':{m:'ELF 300',r:['PBV 5 ton ideal para caja refrigerada mediana','Rodado doble para mejor estabilidad'],alt:['ELF 200','ELF 400']},'4-7':{m:'ELF 500',r:['Máxima capacidad refrigerada en línea ELF','182 hp compensan peso del equipo de frío'],alt:['ELF 400','ELF 600']},'7-10':{m:'FORWARD 800',r:['Caja refrigerada de gran capacidad','207 hp para rutas largas con refrigeración activa'],alt:['ELF 600']},'10-16':{m:'FORWARD 1100',r:['Cadena de frío regional','271 hp y 400 L de tanque'],alt:['FORWARD 800']},'16+':{m:'FORWARD 1800',r:['Cadena de frío interestatal de gran volumen'],alt:[]}}},
+  granel:{granel:{'2-4':{m:'ELF 350',r:['Volteo compacto para grava y arena','5.8 ton PBV · Chasis robusto'],alt:['ELF 300']},'4-7':{m:'ELF 500',r:['Volteo mediano para obra','182 hp para subidas con carga'],alt:['ELF 400','ELF 600']},'7-10':{m:'ELF 600',r:['Volteo de alta capacidad','Motor 4HK1 confiable en trabajo pesado'],alt:['FORWARD 800']},'10-16':{m:'FORWARD 800',r:['Volteo intermedio de obra','207 hp · Doble rodado trasero'],alt:['FORWARD 1100']},'16+':{m:'FORWARD 1100',r:['Volteo pesado para minería','271 hp 6 cilindros · 400 L tanque'],alt:['FORWARD 1800']}}}
+};
+
+function actualizarAsesor(){
+  const giro=document.getElementById('a-giro').value,carga=document.getElementById('a-carga').value,cap=document.getElementById('a-cap').value;
+  const div=document.getElementById('asesor-result');
+  if(!giro||!carga||!cap){div.classList.remove('show');return;}
+  let sug=null;
+  if(db[giro]&&db[giro][carga]&&db[giro][carga][cap])sug=db[giro][carga][cap];
+  else if(db[giro]){for(const k of Object.keys(db[giro])){if(db[giro][k]&&db[giro][k][cap]){sug=db[giro][k][cap];break;}}}
+  if(!sug){const fb={'1-2':'ELF 100','2-4':'ELF 200','4-7':'ELF 400','7-10':'ELF 600','10-16':'FORWARD 800','16+':'FORWARD 1100'};sug={m:fb[cap],r:['Modelo recomendado para tu rango de capacidad','Consulta con Leo para ajustar según tu aplicación específica'],alt:[]};}
+  const gi=document.getElementById('a-giro'),ci=document.getElementById('a-carga'),cai=document.getElementById('a-cap');
+  const alts=sug.alt.map(a=>`<span class="alt-chip" onclick="openCot('${a}')">${a}</span>`).join('');
+  div.innerHTML=`<div class="sug-card"><div><div class="sug-label">Modelo recomendado</div><div class="sug-modelo">${sug.m}</div><div class="sug-pbv">Basado en: ${gi.options[gi.selectedIndex].text} · ${ci.options[ci.selectedIndex].text} · ${cai.options[cai.selectedIndex].text}</div><div class="sug-razones">${sug.r.map(r=>`<div class="sug-razon">${r}</div>`).join('')}</div>${alts?`<div class="alt-label">Alternativas</div><div class="alt-chips">${alts}</div>`:''}</div><div class="sug-actions"><button class="btn btn-dark" onclick="openCot('${sug.m}')"><i class="fas fa-file-invoice"></i> Cotizar ${sug.m}</button><a href="https://wa.me/528134814272?text=Hola Leo, me interesa el ${sug.m} para ${gi.options[gi.selectedIndex].text}" class="btn btn-wa" target="_blank" style="text-decoration:none"><i class="fab fa-whatsapp"></i> Consultar a Leo</a></div></div>`;
+  div.classList.add('show');
+}
+
+async function enviarCot(){
+  const nombre=document.getElementById('f-nombre').value.trim(),tel=document.getElementById('f-tel').value.trim(),modelo=document.getElementById('f-modelo').value,persona=document.getElementById('f-persona').value;
+  if(!nombre||!tel||!modelo||!persona){alert('Completa los campos obligatorios: nombre, teléfono, modelo y tipo de persona.');return;}
+  const razon=document.getElementById('f-razon').value,unidades=document.getElementById('f-unidades').value||'1',giro=document.getElementById('f-giro').value,fin=document.getElementById('f-fin').value,notas=document.getElementById('f-notas').value;
+  const r=document.getElementById('cot-result'),ld=document.getElementById('cot-loading'),ct=document.getElementById('cot-content');
+  r.classList.add('show');ld.style.display='block';ct.style.display='none';
+  const prompt=`Eres Leo Gutiérrez, especialista en flotillas de Isuzu Santa Catarina NL. Prospecto: Nombre: ${nombre}, Tel: ${tel}, Razón social: ${razon||'No indicada'}, Tipo persona: ${persona}, Modelo: ${modelo}, Unidades: ${unidades}, Giro: ${giro||'No especificado'}, Financiamiento: ${fin||'No especificado'}, Notas: ${notas||'Ninguna'}. Escribe respuesta breve (máx 180 palabras) en español: confirma recepción con su nombre, menciona el modelo con 2 datos técnicos clave, indica opciones de financiamiento relevantes (Banorte desde 20% enganche, hasta 72 meses; arrendadoras TIP y ABC desde 10%; tasa 0% si aplica para ELF), confirma que Leo envía cotización PDF al WhatsApp ${tel} en menos de 2 horas. Tono profesional y cercano. Al final: WA 813-481-4272 y tel 812-198-9556.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})});
+    const data=await res.json();
+    const text=data.content?.[0]?.text||'Solicitud recibida. Leo te contactará pronto.';
+    ld.style.display='none';ct.style.display='block';document.getElementById('res-body-text').innerHTML=text.replace(/\n/g,'<br>');
+  }catch(e){
+    ld.style.display='none';ct.style.display='block';document.getElementById('res-body-text').innerHTML=`Gracias <strong>${nombre}</strong>, tu solicitud fue recibida. Leo te contactará en menos de 2 horas al <strong>${tel}</strong> con tu cotización del <strong>${modelo}</strong>.`;
+  }
+}
+</script>
+</body>
+</html>
